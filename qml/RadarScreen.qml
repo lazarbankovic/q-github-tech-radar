@@ -12,7 +12,7 @@ Item {
     signal repoClicked(var repo)
 
     // radar geometry
-    readonly property real radarSize: Math.min(height - 40, width * 0.46)
+    readonly property real radarSize: Math.min(height - 40, width * 0.42)
     readonly property real rad: radarSize / 2
     readonly property real cx: width / 2
     readonly property real cy: height / 2
@@ -214,7 +214,7 @@ Item {
                 text: modelData.toUpperCase()
                 color: Theme.ringColor[modelData]
                 opacity: 0.75
-                font { family: Theme.font; pixelSize: Math.max(11, root.rad * 0.03); weight: Font.Bold; letterSpacing: 2 }
+                font { family: Theme.font; pixelSize: Math.max(14, root.rad * 0.036); weight: Font.Bold; letterSpacing: 2 }
             }
         }
     }
@@ -291,9 +291,9 @@ Item {
         }
         return out
     }
-    readonly property real legendRowH: 21
-    readonly property real legendTitleH: 40
-    readonly property real legendColW: Math.max(260, (width - radarSize) / 2 - 80)
+    readonly property real legendRowH: 27
+    readonly property real legendTitleH: 48
+    readonly property real legendColW: Math.max(260, (width - radarSize) / 2 - 64)
     // The two quadrants on one side share its height in proportion to their entry counts.
     function legendHeight(quadrant, partner) {
         const avail = height - 48 - 24
@@ -314,7 +314,7 @@ Item {
             readonly property real topH: root.legendHeight(Theme.quadrants[isLeft ? 0 : 1], Theme.quadrants[isLeft ? 2 : 3])
             readonly property int rowsFit: Math.max(1, Math.floor((height - root.legendTitleH) / root.legendRowH))
             readonly property int cols: entries.length > rowsFit ? 2 : 1
-            x: isLeft ? 40 : root.width - 40 - root.legendColW
+            x: isLeft ? 32 : root.width - 32 - root.legendColW
             y: isTop ? 16 : 16 + topH + 24
             width: root.legendColW
             height: isTop ? topH : root.height - y - 8
@@ -324,11 +324,11 @@ Item {
 
             Row {
                 spacing: 10
-                Rectangle { width: 12; height: 12; radius: 6; color: Theme.quadrantColor[legend.modelData]; anchors.verticalCenter: parent.verticalCenter }
-                Text { text: legend.modelData; color: Theme.text; font { family: Theme.font; pixelSize: 20; weight: Font.DemiBold } }
+                Rectangle { width: 14; height: 14; radius: 7; color: Theme.quadrantColor[legend.modelData]; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: legend.modelData; color: Theme.text; font { family: Theme.font; pixelSize: 25; weight: Font.DemiBold } }
                 Text {
                     text: legend.entries.filter(e => !e.header).length
-                    color: Theme.textFaint; font { family: Theme.mono; pixelSize: 13 }
+                    color: Theme.textFaint; font { family: Theme.mono; pixelSize: 16 }
                 }
             }
 
@@ -360,22 +360,22 @@ Item {
                             anchors.bottom: parent.bottom; anchors.bottomMargin: 3; x: 4
                             text: entry.modelData.header ? entry.modelData.ring.toUpperCase() : ""
                             color: Theme.ringColor[entry.modelData.ring] || Theme.textDim
-                            font { family: Theme.font; pixelSize: 11; weight: Font.Bold; letterSpacing: 1.5 }
+                            font { family: Theme.font; pixelSize: 14; weight: Font.Bold; letterSpacing: 1.5 }
                         }
                         Row {
                             visible: !entry.modelData.header
                             anchors.verticalCenter: parent.verticalCenter
                             x: 2; spacing: 8
                             Text {
-                                width: 22; horizontalAlignment: Text.AlignRight
+                                width: 28; horizontalAlignment: Text.AlignRight
                                 text: entry.modelData.header ? "" : entry.modelData.repo.rank
-                                color: Theme.textDim; font { family: Theme.mono; pixelSize: 12 }
+                                color: Theme.textDim; font { family: Theme.mono; pixelSize: 15 }
                             }
                             Text {
-                                width: entry.width - 40; elide: Text.ElideRight
+                                width: entry.width - 46; elide: Text.ElideRight
                                 text: entry.modelData.header ? "" : entry.modelData.repo.full_name.split("/")[1]
                                 color: entry.hot ? Theme.text : "#c3cbe0"
-                                font { family: Theme.font; pixelSize: 13 }
+                                font { family: Theme.font; pixelSize: 17 }
                             }
                         }
                         MouseArea {
@@ -402,7 +402,7 @@ Item {
         readonly property int idx: shown ? root.repos.findIndex(r => r.full_name === shown.full_name) : -1
         readonly property var p: idx >= 0 && root.positions[idx] ? root.positions[idx] : { x: 0, y: 0 }
         readonly property var c: shown && shown.classification ? shown.classification : ({})
-        width: 440
+        width: 520
         height: tipCol.implicitHeight + 32
         radius: 14
         color: Qt.rgba(0.08, 0.11, 0.17, 0.97)
@@ -422,36 +422,36 @@ Item {
             spacing: 10
             Row {
                 spacing: 10
-                Text { text: "#" + (tip.shown ? tip.shown.rank : ""); color: Theme.textDim; font { family: Theme.mono; pixelSize: 15 } }
+                Text { text: "#" + (tip.shown ? tip.shown.rank : ""); color: Theme.textDim; font { family: Theme.mono; pixelSize: 19 } }
                 Text {
                     width: tipCol.width - 60; elide: Text.ElideRight
                     text: tip.shown ? tip.shown.full_name : ""
-                    color: Theme.text; font { family: Theme.font; pixelSize: 18; weight: Font.DemiBold }
+                    color: Theme.text; font { family: Theme.font; pixelSize: 22; weight: Font.DemiBold }
                 }
             }
             Row {
                 spacing: 8
-                Badge { label: tip.c.ring || ""; tint: Theme.ringColor[tip.c.ring] || Theme.textDim }
-                Badge { label: tip.c.quadrant || ""; tint: Theme.quadrantColor[tip.c.quadrant] || Theme.textDim }
-                Badge { label: "score " + (tip.shown ? tip.shown.scores.total : ""); tint: Theme.textDim }
+                Badge { label: tip.c.ring || ""; tint: Theme.ringColor[tip.c.ring] || Theme.textDim; size: 14 }
+                Badge { label: tip.c.quadrant || ""; tint: Theme.quadrantColor[tip.c.quadrant] || Theme.textDim; size: 14 }
+                Badge { label: "score " + (tip.shown ? tip.shown.scores.total : ""); tint: Theme.textDim; size: 14 }
             }
             Text {
                 width: tipCol.width; wrapMode: Text.WordWrap
                 text: tip.c.summary || (tip.shown ? tip.shown.description : "")
-                color: "#c3cbe0"; font { family: Theme.font; pixelSize: 14 }
+                color: "#c3cbe0"; font { family: Theme.font; pixelSize: 17 }
             }
             Row {
                 spacing: 22
-                Stat { label: "stars"; value: Theme.fmtNum(tip.shown ? tip.shown.stars : null) }
-                Stat { label: tip.shown && tip.shown.growth_measured ? "stars/day" : "stars/day avg"; value: Theme.fmtNum(tip.shown ? tip.shown.growth_per_day : null) }
-                Stat { label: "age"; value: tip.shown ? tip.shown.age_days + " d" : "" }
-                Stat { label: "lang"; value: tip.shown && tip.shown.language ? tip.shown.language : "—" }
+                Stat { label: "stars"; value: Theme.fmtNum(tip.shown ? tip.shown.stars : null); valueSize: 20 }
+                Stat { label: tip.shown && tip.shown.growth_measured ? "stars/day" : "stars/day avg"; value: Theme.fmtNum(tip.shown ? tip.shown.growth_per_day : null); valueSize: 20 }
+                Stat { label: "age"; value: tip.shown ? tip.shown.age_days + " d" : ""; valueSize: 20 }
+                Stat { label: "lang"; value: tip.shown && tip.shown.language ? tip.shown.language : "—"; valueSize: 20 }
             }
             Rectangle { width: tipCol.width; height: 1; color: Theme.line }
             Text {
                 width: tipCol.width; wrapMode: Text.WordWrap
                 text: tip.c.rationale || ""
-                color: Theme.textDim; font { family: Theme.font; pixelSize: 13; italic: true }
+                color: Theme.textDim; font { family: Theme.font; pixelSize: 16; italic: true }
                 maximumLineCount: 6; elide: Text.ElideRight
             }
         }
