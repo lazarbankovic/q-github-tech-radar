@@ -175,6 +175,25 @@ Item {
                 }
                 c.strokeStyle = Qt.rgba(1, 1, 1, 0.10); c.lineWidth = 1.5
                 c.beginPath(); c.moveTo(0, R); c.lineTo(width, R); c.moveTo(R, 0); c.lineTo(R, height); c.stroke()
+
+                // quadrant identity: faint sector tint + a coloured arc on the outer edge
+                // canvas angles run clockwise from +x (y points down)
+                const spans = {
+                    "Tools": [-Math.PI / 2, 0],
+                    "Techniques": [-Math.PI, -Math.PI / 2],
+                    "Platforms": [Math.PI / 2, Math.PI],
+                    "Languages & Frameworks": [0, Math.PI / 2]
+                }
+                const gap = 0.025
+                for (const q in spans) {
+                    const [a0, a1] = spans[q]
+                    const col = Theme.quadrantColor[q]
+                    c.beginPath(); c.moveTo(R, R); c.arc(R, R, R - 1, a0, a1); c.closePath()
+                    c.fillStyle = Qt.alpha(col, 0.035); c.fill()
+                    c.beginPath(); c.arc(R, R, R - 3, a0 + gap, a1 - gap)
+                    c.lineWidth = 5; c.lineCap = "round"
+                    c.strokeStyle = Qt.alpha(col, 0.85); c.stroke()
+                }
             }
         }
 
@@ -215,6 +234,25 @@ Item {
                 color: Theme.ringColor[modelData]
                 opacity: 0.75
                 font { family: Theme.font; pixelSize: Math.max(14, root.rad * 0.036); weight: Font.Bold; letterSpacing: 2 }
+            }
+        }
+        // quadrant names in the free corners of the radar's bounding square
+        Repeater {
+            model: Theme.quadrants
+            Text {
+                required property string modelData
+                required property int index
+                readonly property bool isLeft: index === 0 || index === 2
+                readonly property bool isTop: index < 2
+                x: isLeft ? 0 : radar.width - width
+                y: isTop ? 0 : radar.height - height
+                width: radar.width * 0.30
+                horizontalAlignment: isLeft ? Text.AlignLeft : Text.AlignRight
+                verticalAlignment: isTop ? Text.AlignTop : Text.AlignBottom
+                wrapMode: Text.WordWrap
+                text: modelData.toUpperCase()
+                color: Theme.quadrantColor[modelData]
+                font { family: Theme.font; pixelSize: Math.max(16, root.rad * 0.048); weight: Font.Bold; letterSpacing: 2 }
             }
         }
     }
