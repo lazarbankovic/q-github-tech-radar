@@ -1,4 +1,4 @@
-# tech-radar
+# Github discovery radar
 
 Daily [github-discovery](https://github.com/alloevil/github-discovery) picks, classified onto a
 Thoughtworks-style Technology Radar by Claude, shown as a rotating QML dashboard.
