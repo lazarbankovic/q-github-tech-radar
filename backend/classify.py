@@ -72,7 +72,7 @@ Technology Radar. Use the Thoughtworks definitions below verbatim; do not invent
 QUADRANTS ({D.SOURCE_URL}):
 {q}
 
-RINGS, from the centre outwards:
+RINGS, from the centre outwards (Hold: {D.HOLD_SOURCE_URL}):
 {r}
 
 RULES OF THUMB: {D.RULES_OF_THUMB}
@@ -83,7 +83,7 @@ You have no production experience with the repository. Judge only from the evide
 (metadata, release history, README). Where a ring definition requires first-hand production use,
 use the closest observable proxy (stable versioned releases, documented adopters, maturity of the
 project and its ecosystem) and name that proxy in the rationale. Popularity or star growth alone
-is not proof of maturity. Prefer Assess for young or unproven projects. Use Caution when the
+is not proof of maturity. Prefer Assess for young or unproven projects. Use Hold when the
 evidence shows concrete risk: signs of manufactured popularity, abandonment, licensing or
 security concerns, or a pattern the industry should avoid. Be concise and factual.
 

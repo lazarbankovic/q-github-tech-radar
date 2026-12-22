@@ -26,12 +26,12 @@ QtObject {
     })
 
     // Centre outwards.
-    readonly property var rings: ["Adopt", "Trial", "Assess", "Caution"]
+    readonly property var rings: ["Adopt", "Trial", "Assess", "Hold"]
     readonly property var ringColor: ({
         "Adopt": "#4ade80",
         "Trial": "#38bdf8",
         "Assess": "#facc15",
-        "Caution": "#f87171"
+        "Hold": "#f87171"
     })
     // Outer radius of each ring as a fraction of the radar radius.
     readonly property var ringRadius: [0.34, 0.57, 0.79, 1.0]

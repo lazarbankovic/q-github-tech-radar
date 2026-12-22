@@ -42,13 +42,13 @@ QT_QPA_PLATFORM=offscreen nix run .#gui -- --snapshot=/abs/dir   # 4 PNGs, then 
 ## Classification
 
 Quadrants and rings are the Thoughtworks Radar definitions, quoted verbatim from
-<https://www.thoughtworks.com/radar/faq> in `backend/definitions.py`. The current FAQ names the
-outer ring **Caution** (older Radars call it Hold).
+<https://www.thoughtworks.com/radar/faq> in `backend/definitions.py`. The outer ring is **Hold**,
+defined by the Thoughtworks enterprise-radar guide; the current FAQ calls the same ring Caution.
 
 | Field | Meaning |
 |---|---|
 | `quadrant` | Techniques, Tools, Platforms, Languages & Frameworks |
-| `ring` | Adopt, Trial, Assess, Caution |
+| `ring` | Adopt, Trial, Assess, Hold |
 | `confidence` | Radial position inside the ring; 1 = next to the inner ring. The FAQ gives radial position this meaning; angular position carries none and is only spread for legibility. |
 | `rationale`, `evidence` | Why the model placed it there; shown in the GUI. |
 

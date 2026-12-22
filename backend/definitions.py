@@ -1,10 +1,13 @@
 """Thoughtworks Technology Radar definitions, quoted verbatim.
 
-Source: https://www.thoughtworks.com/radar/faq (retrieved 2026-12-22).
-The current FAQ names the outer ring "Caution" (older material calls it "Hold").
+Sources (retrieved 2026-12-22):
+- https://www.thoughtworks.com/radar/faq  (quadrants, Adopt/Trial/Assess, rules of thumb, position)
+- https://www.thoughtworks.com/insights/blog/technology-strategy/how-to-create-your-enterprise-technology-radar  (Hold)
+The current FAQ names the outer ring "Caution"; this project uses the Hold naming.
 """
 
 SOURCE_URL = "https://www.thoughtworks.com/radar/faq"
+HOLD_SOURCE_URL = "https://www.thoughtworks.com/insights/blog/technology-strategy/how-to-create-your-enterprise-technology-radar"
 
 QUADRANTS = {
     "Techniques": (
@@ -45,12 +48,14 @@ RINGS = {
         "you think they would be a particularly good fit for you. Typically, blips in the "
         "Assess ring are things that we think are interesting and worth keeping an eye on."
     ),
-    "Caution": (
-        "The Caution ring is for things that, even though they may be accepted in the industry, "
-        "we haven't had a good experience with. Therefore we are calling them out to warn you "
-        "that you may run into trouble with them as well. Sometimes it means we think they're "
-        "irredeemably flawed; or just being misused. We do place things in the Caution ring "
-        "that we wish the industry wouldn't use."
+    # Hold: quoted from the "How to create your enterprise technology radar" blog, which names the
+    # ring Hold (the current FAQ calls the same ring Caution).
+    "Hold": (
+        "The original intent of the hold ring was \"proceed with caution\", to represent technologies "
+        "that were too new to reasonably assess yet. But it has evolved into more of a \"don't start "
+        "anything new with this technology.\" You may be constrained to use it for existing projects "
+        "because it is so deeply embedded into the tech portfolio, but you should think twice about "
+        "using this technology for new development."
     ),
 }
 
