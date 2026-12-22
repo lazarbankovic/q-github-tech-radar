@@ -11,7 +11,7 @@ Item {
     readonly property real rowH: Math.max(48, Math.min(92, (height - 70) / Math.max(1, list.length)))
     readonly property real listW: width - 96
     // fixed column widths; the repository column takes the rest
-    readonly property var colW: ({ rank: 80, domain: 230, ring: 150, score: 160, stars: 140, growth: 140 })
+    readonly property var colW: ({ rank: 80, domain: 270, ring: 150, score: 160, stars: 140, growth: 140 })
     readonly property real nameW: listW - colW.rank - colW.domain - colW.ring - colW.score - colW.stars - colW.growth
 
     Row {

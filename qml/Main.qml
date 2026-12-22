@@ -274,7 +274,7 @@ Window {
         }
         Text {
             anchors { left: parent.left; leftMargin: 48; verticalCenter: parent.verticalCenter }
-            text: "Ring and quadrant: " + (win.repos.length && win.repos[0].classification ? win.repos[0].classification.model : "model")
+            text: "Ring, quadrant and domain: " + (win.repos.length && win.repos[0].classification ? win.repos[0].classification.model : "model")
                   + " judgment against Thoughtworks Radar definitions · " + (win.radar ? win.radar.definitions_source : "")
             color: Theme.textFaint; font { family: Theme.font; pixelSize: 12 }
         }
