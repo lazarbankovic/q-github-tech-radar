@@ -40,6 +40,11 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "summary": {"type": "string", "description": "One plain sentence: what this project is."},
+        "domain": {
+            "type": "string",
+            "description": "Field the project belongs to, 1-3 words, Title Case, general and reusable "
+                           "across projects (for example Networking, AI Agents, Security, Databases).",
+        },
         "quadrant": {"type": "string", "enum": list(D.QUADRANTS)},
         "ring": {"type": "string", "enum": list(D.RINGS)},
         "confidence": {
@@ -53,7 +58,7 @@ SCHEMA = {
             "description": "Short concrete signals from the input that drove the decision.",
         },
     },
-    "required": ["summary", "quadrant", "ring", "confidence", "rationale", "evidence"],
+    "required": ["summary", "domain", "quadrant", "ring", "confidence", "rationale", "evidence"],
     "additionalProperties": False,
 }
 
@@ -80,7 +85,11 @@ use the closest observable proxy (stable versioned releases, documented adopters
 project and its ecosystem) and name that proxy in the rationale. Popularity or star growth alone
 is not proof of maturity. Prefer Assess for young or unproven projects. Use Caution when the
 evidence shows concrete risk: signs of manufactured popularity, abandonment, licensing or
-security concerns, or a pattern the industry should avoid. Be concise and factual."""
+security concerns, or a pattern the industry should avoid. Be concise and factual.
+
+DOMAIN is not part of the Thoughtworks radar: it is a short label for the field the project
+serves (what it is about, not how mature it is). Prefer common, broad terms so that similar
+projects share the same label."""
 
 
 # ---------------------------------------------------------------- helpers
@@ -227,6 +236,8 @@ def fetch_image(full_name: str, candidates: list[str], img_dir: Path) -> dict:
     img_dir.mkdir(parents=True, exist_ok=True)
     stem = safe_name(full_name)
     for existing in img_dir.glob(stem + ".*"):
+        if existing.suffix not in EXT.values():
+            continue   # skip the .source sidecar
         meta = img_dir / (stem + ".source")
         return {"file": f"images/{existing.name}",
                 "source": meta.read_text().strip() if meta.exists() else "cached"}
@@ -317,10 +328,11 @@ def process(repo: dict, args, out_dir: Path, workdir: Path) -> dict:
     cls = None
     if ccache.exists() and not args.force:
         c = json.loads(ccache.read_text(encoding="utf-8"))
-        if c.get("key") == key:
+        if c.get("key") == key and "domain" in c:   # older cache entries predate `domain`
             cls = c
     releases = cls.get("releases") if cls else None
-    need_readme = cls is None or not list((out_dir / "images").glob(safe_name(name) + ".*"))
+    has_image = any(f.suffix in EXT.values() for f in (out_dir / "images").glob(safe_name(name) + ".*"))
+    need_readme = cls is None or not has_image
     if need_readme:
         readme, raw_base = fetch_readme(name)
     if cls is None:
@@ -330,7 +342,7 @@ def process(repo: dict, args, out_dir: Path, workdir: Path) -> dict:
         cls = {"key": key, "model": used_model, "classified_at": datetime.now(timezone.utc).isoformat(),
                "releases": releases, **result}
         write_json_atomic(ccache, cls)
-        log(f"  {name}: {cls['ring']} / {cls['quadrant']} ({used_model})")
+        log(f"  {name}: {cls['ring']} / {cls['quadrant']} / {cls['domain']} ({used_model})")
     else:
         log(f"  {name}: cached {cls['ring']} / {cls['quadrant']}")
 
@@ -355,7 +367,7 @@ def process(repo: dict, args, out_dir: Path, workdir: Path) -> dict:
         "releases": releases or {},
         "image": image,
         "classification": {k: cls[k] for k in
-                           ("summary", "quadrant", "ring", "confidence", "rationale", "evidence", "model",
+                           ("summary", "domain", "quadrant", "ring", "confidence", "rationale", "evidence", "model",
                             "classified_at")},
     }
 
@@ -405,7 +417,7 @@ def main() -> None:
         "rings": list(D.RINGS),
         "ring_definitions": D.RINGS,
         "quadrant_definitions": D.QUADRANTS,
-        "judgment_note": "Ring and quadrant are model judgments from public evidence, not first-hand production experience.",
+        "judgment_note": "Ring, quadrant and domain are model judgments from public evidence, not first-hand production experience.",
         "repos": results,
         "failures": failures,
     }

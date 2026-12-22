@@ -158,6 +158,7 @@ Item {
                         spacing: 10
                         Badge { label: root.c.ring || "—"; tint: root.rc; size: 16 }
                         Badge { label: root.c.quadrant || "—"; tint: root.qc; size: 16 }
+                        Badge { visible: !!root.c.domain; label: root.c.domain || ""; tint: Theme.text; size: 16 }
                     }
                     // position inside the ring (Thoughtworks: radial position = confidence)
                     Row {

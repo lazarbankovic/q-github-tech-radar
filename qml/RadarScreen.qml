@@ -433,6 +433,7 @@ Item {
                 spacing: 8
                 Badge { label: tip.c.ring || ""; tint: Theme.ringColor[tip.c.ring] || Theme.textDim; size: 14 }
                 Badge { label: tip.c.quadrant || ""; tint: Theme.quadrantColor[tip.c.quadrant] || Theme.textDim; size: 14 }
+                Badge { visible: !!tip.c.domain; label: tip.c.domain || ""; tint: Theme.text; size: 14 }
                 Badge { label: "score " + (tip.shown ? tip.shown.scores.total : ""); tint: Theme.textDim; size: 14 }
             }
             Text {
