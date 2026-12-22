@@ -16,7 +16,7 @@ Item {
     readonly property real rad: radarSize / 2
     readonly property real cx: width / 2
     readonly property real cy: height / 2
-    readonly property real blipR: Math.max(8, rad * 0.025)
+    readonly property real blipR: Math.max(10, rad * 0.032)
 
     property var positions: []
     onReposChanged: relayout()
@@ -43,7 +43,7 @@ Item {
     function relayout() {
         if (!repos || !repos.length || rad <= 0) { positions = []; return }
         // derive locally: the blipR binding may still be stale inside onRadChanged
-        const blipR = Math.max(8, rad * 0.025)
+        const blipR = Math.max(10, rad * 0.032)
         const cells = {}
         const pts = repos.map((r, i) => {
             const c = r.classification || {}
